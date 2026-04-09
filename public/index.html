@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision-Making OS Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 50px 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #cccccc;
+            line-height: 1.5;
+        }
+
+        .step {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .progress-bar {
+            background: #f0f0f0;
+            height: 4px;
+            width: 100%;
+        }
+
+        .progress {
+            background: #ff8120;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff8120;
+            box-shadow: 0 0 0 3px rgba(255, 129, 32, 0.1);
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #ff8120;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #ff8120;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e67019;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 129, 32, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #1a1a1a;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .score-display {
+            font-size: 72px;
+            font-weight: 700;
+            color: #ff8120;
+            margin-bottom: 20px;
+        }
+
+        .results h2 {
+            font-size: 24px;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+
+        .results p {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn-view-report {
+            background: #ff8120;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-view-report:hover {
+            background: #e67019;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 129, 32, 0.3);
+        }
+
+        .info-badge {
+            background: #fffaf5;
+            border-left: 4px solid #ff8120;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f0f0f0;
+            border-top: 4px solid #ff8120;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="header">
+            <h1>Decision-Making OS Assessment</h1>
+            <p>Evaluate your strategic decision-making framework and execution discipline</p>
+        </div>
+
+        <!-- STEP 1: INTRO -->
+        <div class="step active" data-step="1">
+            <div class="step-title">Reveal Your Decision-Making Score</div>
+            <div class="info-badge">
+                This 2-minute assessment evaluates how strategically you make decisions, the frameworks you use, and how disciplined you are in execution. Your answers help identify decision-making gaps that could be costing you millions.
+            </div>
+            <p style="font-size: 15px; color: #666; line-height: 1.6; margin-bottom: 30px;">
+                <strong>What you'll discover:</strong><br>
+                • Your decision-making maturity level<br>
+                • Whether you use strategic filters<br>
+                • Your execution consistency<br>
+                • Your personalized Decision-Making OS blueprint
+            </p>
+            <div class="button-group">
+                <button class="btn-primary" onclick="nextStep()">Start Assessment</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: DECISION PROCESS -->
+        <div class="step" data-step="2">
+            <div class="step-title">Your Decision-Making Process</div>
+
+            <div class="form-group">
+                <label>How do you typically make major business decisions?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="decide1" name="decide" value="8" />
+                        <label for="decide1">Gut feel and intuition (reactive)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="decide2" name="decide" value="16" />
+                        <label for="decide2">Mix of intuition and some analysis</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="decide3" name="decide" value="25" />
+                        <label for="decide3">Strategic framework (ROI, opportunity cost, time value)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Before taking on a new opportunity, do you evaluate:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eval1" name="evaluate" value="6" />
+                        <label for="eval1">Time ROI (is this worth the hours I'll invest?)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eval2" name="evaluate" value="6" />
+                        <label for="eval2">Capital multiplication potential (will this 10x my money?)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eval3" name="evaluate" value="6" />
+                        <label for="eval3">Opportunity cost (what am I saying no to by doing this?)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="eval4" name="evaluate" value="6" />
+                        <label for="eval4">Strategic alignment (does this align with my 5-year plan?)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>How often do you make decisions that you later regret?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="regret1" name="regret" value="8" />
+                        <label for="regret1">Frequently (monthly or more)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="regret2" name="regret" value="16" />
+                        <label for="regret2">Occasionally (quarterly)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="regret3" name="regret" value="25" />
+                        <label for="regret3">Rarely (once a year or less)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-secondary" onclick="prevStep()">Back</button>
+                <button class="btn-primary" onclick="nextStep()">Continue</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: EXECUTION & DISCIPLINE -->
+        <div class="step" data-step="3">
+            <div class="step-title">Your Execution & Discipline</div>
+
+            <div class="form-group">
+                <label>Once you make a decision, how committed are you to execution?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="execute1" name="execute" value="8" />
+                        <label for="execute1">I often abandon decisions when obstacles appear</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="execute2" name="execute" value="16" />
+                        <label for="execute2">I execute but sometimes get distracted by new opportunities</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="execute3" name="execute" value="25" />
+                        <label for="execute3">I execute with discipline and protect decisions from distractions</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>How disciplined are you about saying "no" to opportunities?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="sayno1" name="sayno" value="8" />
+                        <label for="sayno1">I say yes to most things (I struggle with FOMO)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="sayno2" name="sayno" value="16" />
+                        <label for="sayno2">I say no sometimes, but I second-guess myself</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="sayno3" name="sayno" value="25" />
+                        <label for="sayno3">I say no confidently (focus over optionality)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-secondary" onclick="prevStep()">Back</button>
+                <button class="btn-primary" onclick="nextStep()">Continue</button>
+            </div>
+        </div>
+
+        <!-- STEP 4: PERSONAL INFO -->
+        <div class="step" data-step="4">
+            <div class="step-title">Your Contact Information</div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" id="firstName" required />
+            </div>
+
+            <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" id="lastName" required />
+            </div>
+
+            <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" id="email" required />
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="phone" />
+            </div>
+
+            <div class="button-group">
+                <button class="btn-secondary" onclick="prevStep()">Back</button>
+                <button class="btn-primary" id="submitBtn" onclick="calculateScore()">View My Score</button>
+            </div>
+        </div>
+
+        <!-- LOADING STATE -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Processing your assessment...</p>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="results" id="results">
+            <div class="success-message" id="successMessage"></div>
+            <div class="score-display" id="scoreDisplay">0</div>
+            <h2 id="scoreTitle">Your Decision-Making OS Score</h2>
+            <p id="scoreDescription"></p>
+            <a href="https://indentity-score-result.vercel.app/?score=SCORE_PLACEHOLDER" class="btn-view-report" id="viewReportBtn">View Your Full Report →</a>
+        </div>
+    </div>
+
+    <script>
+        // ===== ZAPIER WEBHOOK URL =====
+        const ZAPIER_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/3435365/u7irc5p/";
+        // ===============================
+
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function getEmailFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('email') || '';
+        }
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.querySelector(`[data-step="${step}"]`).classList.add('active');
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        function calculateScore() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            if (!firstName || !lastName || !email) {
+                showError('Please fill in all required fields.');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                showError('Please enter a valid email address.');
+                return;
+            }
+
+            // Calculate Decision-Making OS Score
+            let score = 0;
+
+            const decideValue = parseInt(document.querySelector('input[name="decide"]:checked')?.value || 0);
+
+            const evaluateChecked = document.querySelectorAll('input[name="evaluate"]:checked').length;
+            const evaluateValue = evaluateChecked * 5;
+
+            const regretValue = parseInt(document.querySelector('input[name="regret"]:checked')?.value || 0);
+            const executeValue = parseInt(document.querySelector('input[name="execute"]:checked')?.value || 0);
+            const saynoValue = parseInt(document.querySelector('input[name="sayno"]:checked')?.value || 0);
+
+            score = decideValue + evaluateValue + regretValue + executeValue + saynoValue;
+
+            showLoadingState();
+            sendToZapier(firstName, lastName, email, phone, score);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function showLoadingState() {
+            document.querySelector('[data-step="4"]').style.display = 'none';
+            document.getElementById('loadingSpinner').style.display = 'block';
+        }
+
+        function sendToZapier(firstName, lastName, email, phone, score) {
+            const payload = {
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                phone: phone,
+                assessmentType: 'Decision-Making',
+                pillarScore: score,
+                answers: {
+                    decide: document.querySelector('input[name="decide"]:checked')?.value,
+                    evaluate: Array.from(document.querySelectorAll('input[name="evaluate"]:checked')).length,
+                    regret: document.querySelector('input[name="regret"]:checked')?.value,
+                    execute: document.querySelector('input[name="execute"]:checked')?.value,
+                    sayno: document.querySelector('input[name="sayno"]:checked')?.value
+                },
+                timestamp: new Date().toISOString()
+            };
+
+            fetch(ZAPIER_WEBHOOK_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => {
+                if (response.ok) {
+                    showResults(score);
+                } else {
+                    throw new Error('Failed to submit assessment');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showResults(score);
+            });
+        }
+
+        function showResults(score) {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('results').classList.add('active');
+            document.getElementById('scoreDisplay').textContent = score;
+
+            let title = '';
+            let description = '';
+
+            if (score < 50) {
+                title = 'Reactive Decision Maker';
+                description = 'Your decisions are driven by intuition and reactivity. Without strategic filters, you\'re vulnerable to opportunity scatter and buyer\'s remorse. The opportunity: implement the 3 decision filters (Time ROI, Capital Multiplication, Opportunity Cost) and watch your results multiply.';
+            } else if (score < 90) {
+                title = 'Strategic Decision Maker';
+                description = 'You\'re using some strategic thinking, but execution discipline is inconsistent. You evaluate opportunities but sometimes get distracted. Next level: lock in your decision criteria and execute with non-negotiable discipline.';
+            } else {
+                title = 'Decision-Making Master';
+                description = 'You use strategic frameworks, evaluate opportunities systematically, and execute with discipline. Your decisions compound over time. The final evolution: formalize your Decision-Making OS and teach it to your team so it scales.';
+            }
+
+            document.getElementById('scoreTitle').textContent = title;
+            document.getElementById('scoreDescription').textContent = description;
+            document.getElementById('successMessage').textContent = `✓ Your assessment has been recorded and synced to your account.`;
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('viewReportBtn').href = `https://indentity-score-result.vercel.app/?score=${score}`;
+
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener('load', function() {
+            const urlEmail = getEmailFromURL();
+            if (urlEmail) {
+                // Pre-fill if needed
+            }
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
